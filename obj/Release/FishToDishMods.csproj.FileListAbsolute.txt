@@ -1,0 +1,5 @@
+D:\SteamLibrary\steamapps\common\Fish to Dish\_ModSource\FishToDishMods\obj\Release\FishToDishMods.csproj.AssemblyReference.cache
+D:\SteamLibrary\steamapps\common\Fish to Dish\_ModSource\FishToDishMods\obj\Release\FishToDishMods.GeneratedMSBuildEditorConfig.editorconfig
+D:\SteamLibrary\steamapps\common\Fish to Dish\_ModSource\FishToDishMods\obj\Release\FishToDishMods.csproj.CoreCompileInputs.cache
+D:\SteamLibrary\steamapps\common\Fish to Dish\_ModSource\FishToDishMods\bin\Release\FishToDishMods.dll
+D:\SteamLibrary\steamapps\common\Fish to Dish\_ModSource\FishToDishMods\obj\Release\FishToDishMods.dll

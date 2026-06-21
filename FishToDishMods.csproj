@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Fish to Dish mod menu (MelonLoader, Mono / Unity 2021.3.45, net35).
+    Builds against the game's own assemblies for an exact API match, then
+    copies the output DLL straight into the game's Mods/ folder.
+  -->
+  <PropertyGroup>
+    <!-- The game's Mono BCL is .NET 4.x (mscorlib v4.0.0.0), despite MelonLoader's net35 module. -->
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>8.0</LangVersion>
+    <AssemblyName>FishToDishMods</AssemblyName>
+    <RootNamespace>FishToDishMods</RootNamespace>
+    <OutputType>Library</OutputType>
+
+    <!-- We supply mscorlib/System ourselves (the game's), so don't pull the net35 targeting pack. -->
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <NoConfig>true</NoConfig>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+
+    <!-- Paths into the game install (project lives at <Game>/_ModSource/FishToDishMods/). -->
+    <GameDir>$(MSBuildProjectDirectory)\..\..</GameDir>
+    <ManagedDir>$(GameDir)\Fish to Dish_Data\Managed</ManagedDir>
+    <MelonDir>$(GameDir)\MelonLoader\net35</MelonDir>
+    <ModsDir>$(GameDir)\Mods</ModsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- .NET base class libraries: use the game's own Mono assemblies. -->
+    <Reference Include="mscorlib">       <HintPath>$(ManagedDir)\mscorlib.dll</HintPath>       <Private>false</Private> </Reference>
+    <Reference Include="System">         <HintPath>$(ManagedDir)\System.dll</HintPath>         <Private>false</Private> </Reference>
+    <Reference Include="System.Core">    <HintPath>$(ManagedDir)\System.Core.dll</HintPath>    <Private>false</Private> </Reference>
+    <Reference Include="System.Numerics"><HintPath>$(ManagedDir)\System.Numerics.dll</HintPath><Private>false</Private> </Reference>
+
+    <!-- MelonLoader + Harmony. -->
+    <Reference Include="MelonLoader"><HintPath>$(MelonDir)\MelonLoader.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony">   <HintPath>$(MelonDir)\0Harmony.dll</HintPath>   <Private>false</Private></Reference>
+
+    <!-- Unity engine modules used by the IMGUI overlay + input. -->
+    <Reference Include="UnityEngine">                    <HintPath>$(ManagedDir)\UnityEngine.dll</HintPath>                    <Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule">         <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>         <Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule">        <HintPath>$(ManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>        <Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">  <HintPath>$(ManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath>  <Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(ManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- Copy the built mod into the game's Mods/ folder so it loads next launch. -->
+  <Target Name="DeployToMods" AfterTargets="Build">
+    <MakeDir Directories="$(ModsDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsDir)" OverwriteReadOnlyFiles="true" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) -> $(ModsDir)" />
+  </Target>
+
+</Project>
